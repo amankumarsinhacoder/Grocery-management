@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FreshKart — Grocery in Minutes</title>
+<link rel="stylesheet" href="style.css">
+    
+</style>
+</head>
+<body>
+
+<div class="topbar">📍 Delivering to <b>Ghaziabad, UP</b> in <b>11 minutes</b> — Free delivery above ₹199</div>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">Fresh<span>Kart</span></div>
+    <div class="delivery-pill">
+      Delivery in <b>11 minutes</b>
+    </div>
+    <div class="search-wrap">
+      <div class="search-box">
+        🔍 <input id="searchInput" type="text" placeholder='Search "vegetables", "snacks", "shampoo"...'>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn ghost" onclick="showView('admin')">📊 Admin</button>
+      <button class="icon-btn ghost" onclick="showView('orders')">🚚 Track Orders</button>
+      <button class="icon-btn" onclick="openCart()">
+        🛒 Cart
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+  <nav class="cat-nav" id="catNav"></nav>
+</header>
+
+<main id="storeView">
+  <div class="hero">
+    <div class="hero-banner">
+      <div class="hero-text">
+        <div class="hero-eyebrow">Ghaziabad's fastest grocery run</div>
+        <h1>Onions to oat milk, on your counter before the kettle boils.</h1>
+        <p>32 essentials across 8 aisles — picked, packed and pedalled to your door by FreshKart's own riders.</p>
+        <div class="hero-stats">
+          <div>11<span>Avg. min delivery</span></div>
+          <div>8<span>Aisles stocked</span></div>
+          <div>6<span>Riders on the road</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="categorySections"></div>
+</main>
+
+<section id="ordersView" class="section" style="display:none; padding-bottom:60px;">
+  <div class="section-head">
+    <h2>Your orders</h2>
+    <div class="sub">Showing orders for Abhishek (Customer #1)</div>
+  </div>
+  <div id="ordersList" style="display:flex; flex-direction:column; gap:16px;"></div>
+</section>
+
+<section id="adminView" class="section" style="display:none; padding-bottom:60px;">
+  <div class="section-head">
+    <h2>Store dashboard</h2>
+    <div class="sub">Live snapshot of FreshKart Ghaziabad hub</div>
+  </div>
+  <div class="admin-grid" id="adminStats"></div>
+
+  <div class="tabs" id="adminTabs">
+    <div class="tab active" data-tab="inventory">Inventory</div>
+    <div class="tab" data-tab="orders">Orders</div>
+    <div class="tab" data-tab="customers">Customers</div>
+    <div class="tab" data-tab="agents">Delivery agents</div>
+    <div class="tab" data-tab="payments">Payments</div>
+  </div>
+  <div id="adminTabContent"></div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="logo">Fresh<span>Kart</span></div>
+      <p>A front-end concept for a Blinkit-style grocery management system — modelled on a relational schema of customers, products, suppliers, delivery agents, orders and payments.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h5>Aisles</h5>
+        <a href="#">Vegetables & fruits</a>
+        <a href="#">Snacks & drinks</a>
+        <a href="#">Household</a>
+        <a href="#">Electronics</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="#">About</a>
+        <a href="#">Careers</a>
+        <a href="#">Delivery partners</a>
+      </div>
+      <div class="footer-col">
+        <h5>Support</h5>
+        <a href="#">Help centre</a>
+        <a href="#">Track order</a>
+        <a href="#">Refunds</a>
+      </div>
+    </div>
+  </div>
+  <div class="copyline">FreshKart — demo storefront wired to a sample SQL schema. Not a real store.</div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<div class="drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <h3>Your cart</h3>
+    <button class="close-x" onclick="closeCart()">×</button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</div>
+
+<!-- CHECKOUT SUCCESS MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="emoji">✅</div>
+    <h3>Order placed!</h3>
+    <p>Your groceries are being picked & packed. A delivery partner will be assigned shortly.</p>
+    <div class="modal-id" id="modalOrderId"></div>
+    <button onclick="closeModal()">Track this order</button>
+  </div>
+</div>
+
+<link rel="stylesheet" href="script.js">
+</body>
+</html>
